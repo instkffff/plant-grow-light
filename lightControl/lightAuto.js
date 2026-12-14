@@ -10,7 +10,7 @@ import { groupMap } from '../config.js';
 import { send } from '../ws/wsClient.js';
 
 function sendMsg (r, b, w1, w2, group) {
-    console.log(r, b, w1, w2, group);
+    // console.log(r, b, w1, w2, group);
     ['R', 'B', 'W1', 'W2'].forEach((tag, i) =>
         send({ func: 'write', node: 'PLANT', group, tag, value: [r, b, w1, w2][i] })
     );

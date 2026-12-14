@@ -74,7 +74,7 @@ import { getCurrentTimestamp } from './tools/timeParser.js';
 
 (async () => {
     const tstart = getCurrentTimestamp();
-    const tnow = tstart + 40 * 60000; // 40 分钟后
+    const tnow = tstart + 10 * 60000; // 40 分钟后
 
     const result = await calPWM('0034', tstart, tnow);
     console.log(`tstart: ${new Date(tstart).toISOString()}`);
