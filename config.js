@@ -19,7 +19,7 @@ const G41 = [410]
 const G42 = [420]
 const G43 = [430]
 
-const GT = ['ID', 'MODE', 'K', 'R', 'B', 'W', 'TIMESTAMP']
+const GT = ['ID', 'MODE', 'K', 'R', 'B', 'W1', 'W2', 'TIMESTAMP']
 
 const PLANT = [
     { name: 'G11', keys: GT },

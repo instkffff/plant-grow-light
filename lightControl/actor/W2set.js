@@ -12,7 +12,7 @@ const S4bus = busQueues[3];
 
 const BusList = [S1bus, S2bus, S3bus, S4bus];
 
-function Wset(message) {
+function W2set(message) {
     const { system, groupID } = groupDiv(message);
 
     const group = message['group'];
@@ -25,9 +25,9 @@ function Wset(message) {
 
     const bufferW = selLight(groupID[0]);
     BusList[system - 1].add(bufferW);
-    const bufferPWMW = setPWM(1, message['value']);
+    const bufferPWMW = setPWM(2, message['value']);
     BusList[system - 1].add(bufferPWMW);
 
 }
 
-export { Wset };
+export { W2set };

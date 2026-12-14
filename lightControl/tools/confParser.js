@@ -13,12 +13,12 @@ function confParser(csv) {
 }
 
 /* const csvSample = `
-sel,tmark,r,b,w
-1,0,0,0,0
-2,10,100,100,50
-3,10,200,150,200
-4,10,250,200,100
-5,10,200,200,150
+sel,tmark,r,b,w1,w2
+1,0,0,0,0,0
+2,10,100,100,50,50
+3,5,200,150,200,200
+4,20,250,200,100,100
+5,10,200,200,150,150
 `;
 
 const result = await confParser(csvSample);

@@ -1,6 +1,8 @@
 import { Bset } from '../actor/Bset.js';
 import { Rset } from '../actor/Rset.js';
-import { Wset } from '../actor/Wset.js';
+import { W1set } from '../actor/W1set.js';
+import { W2set } from '../actor/W2set.js';
+
 
 import { Kswitch } from '../actor/Kswitch.js';
 
@@ -54,9 +56,13 @@ function bridge(message) {
             console.log('B:', message.value);
             Bset(message);
             break;
-        case 'W':
-            console.log('W:', message.value);
-            Wset(message);
+        case 'W1':
+            console.log('W1:', message.value);
+            W1set(message);
+            break;
+        case 'W2':
+            console.log('W2:', message.value);
+            W2set(message);
             break;
         default:
             console.log('default');

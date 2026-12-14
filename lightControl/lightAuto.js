@@ -9,10 +9,10 @@ import { groupMap } from '../config.js';
 
 import { send } from '../ws/wsClient.js';
 
-function sendMsg (r, b, w, group) {
-    console.log(r, b, w, group);
-    ['R', 'B', 'W'].forEach((tag, i) =>
-        send({ func: 'write', node: 'PLANT', group, tag, value: [r, b, w][i] })
+function sendMsg (r, b, w1, w2, group) {
+    console.log(r, b, w1, w2, group);
+    ['R', 'B', 'W1', 'W2'].forEach((tag, i) =>
+        send({ func: 'write', node: 'PLANT', group, tag, value: [r, b, w1, w2][i] })
     );
 }
 
@@ -23,7 +23,7 @@ const S4bus = busQueues[3];
 
 const BusList = [S1bus, S2bus, S3bus, S4bus];
 
-function Lset( group, r, b, w ){
+function Lset( group, r, b, w1, w2 ){
     const map = {
         'G11': 1, 'G12': 1, 'G13': 1,
         'G21': 2, 'G22': 2, 'G23': 2,
@@ -38,18 +38,21 @@ function Lset( group, r, b, w ){
         const bufferPWMR = setPWM(1, r);
         const bufferPWMB = setPWM(1, b);
         const WGroup = selLight(groupID[0]);
-        const bufferPWMW = setPWM(1, w);
+        const bufferPWMW1 = setPWM(1, w1);
+        const bufferPWMW2 = setPWM(2, w2);
 
         BusList[system - 1].add(RBGroup);
         BusList[system - 1].add(bufferPWMR);
         BusList[system - 1].add(RBGroup);
         BusList[system - 1].add(bufferPWMB);
         BusList[system - 1].add(WGroup);
-        BusList[system - 1].add(bufferPWMW);
+        BusList[system - 1].add(bufferPWMW1);
+        BusList[system - 1].add(WGroup);
+        BusList[system - 1].add(bufferPWMW2);
 
     } else {
         const WGroup = selLight(groupID[0]);
-        const bufferPWMW = setPWM(1, w);
+        const bufferPWMW = setPWM(1, w1);
 
         BusList[system - 1].add(WGroup);
         BusList[system - 1].add(bufferPWMW);
@@ -68,9 +71,9 @@ async function lightAuto( group ) {
     }
 
     if (MODE === 1) {
-        const { r, b, w } = await calPWM( confID, tstart, tnow );
-        Lset( group, r, b, w );
-        sendMsg( r, b, w, group );
+        const { r, b, w1, w2 } = await calPWM( confID, tstart, tnow );
+        Lset( group, r, b, w1, w2 );
+        sendMsg( r, b, w1, w2, group );
     } else {
         return;
     }

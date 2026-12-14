@@ -15,8 +15,8 @@ function confLoader(confID) {
     return fs.readFileSync(path.join(dir, matched), 'utf-8');
 }
 
-/* const file = confLoader('0035');
-console.log(file);
- */
+/* const file = confLoader('0034');
+console.log(file); */
+
 
 export { confLoader };
