@@ -57,6 +57,7 @@ async function calPWM(confID, tstart, tnow) {
             const b = Math.round(toInt(prevEntry.b) + progress * (toInt(entry.b) - toInt(prevEntry.b)));
             const w1 = Math.round(toInt(prevEntry.w1) + progress * (toInt(entry.w1) - toInt(prevEntry.w1)));
             const w2 = Math.round(toInt(prevEntry.w2) + progress * (toInt(entry.w2) - toInt(prevEntry.w2)));
+            console.log('calPWM', r, b, w1, w2);
             return { r, b, w1, w2 };
         }
 
@@ -79,7 +80,7 @@ import { getCurrentTimestamp } from './tools/timeParser.js';
     console.log(`tstart: ${new Date(tstart).toISOString()}`);
     console.log(`tnow:   ${new Date(tnow).toISOString()}`);
     console.log(`result:`, result);
-})();
- */
+})(); */
+
 
 export { calPWM };
