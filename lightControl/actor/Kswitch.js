@@ -18,7 +18,9 @@ function Kswitch(message) {
 
     const R = getValue('PLANT', group, 'R');
     const B = getValue('PLANT', group, 'B');
-    const W = getValue('PLANT', group, 'W');
+    const W1 = getValue('PLANT', group, 'W1');
+    const W2 = getValue('PLANT', group, 'W2');
+    
     const MODE = getValue('PLANT', group, 'MODE');
 
     if (message['value'] === 1) {
@@ -31,11 +33,15 @@ function Kswitch(message) {
                 bus.add(RBGroup);
                 bus.add(setPWM(2, B));
                 bus.add(WGroup);
-                bus.add(setPWM(1, W));
+                bus.add(setPWM(1, W1));
+                bus.add(WGroup);
+                bus.add(setPWM(2, W2));
             } else {
                 const WGroup = selLight(groupID[0]);
                 bus.add(WGroup);
-                bus.add(setPWM(1, W));
+                bus.add(setPWM(1, W1));
+                bus.add(WGroup);
+                bus.add(setPWM(2, W2));
             }
         } else {
             const timestamp = getCurrentTimestamp();
@@ -55,10 +61,14 @@ function Kswitch(message) {
             bus.add(setPWM(2, 0));
             bus.add(WGroup);
             bus.add(setPWM(1, 0));
+            bus.add(WGroup);
+            bus.add(setPWM(2, 0));
         } else {
             const WGroup = selLight(groupID[0]);
             bus.add(WGroup);
             bus.add(setPWM(1, 0));
+            bus.add(WGroup);
+            bus.add(setPWM(2, 0));
         }
     }
 }
